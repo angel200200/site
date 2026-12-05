@@ -1,0 +1,73 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Microsoft JhengHei", sans-serif; color: #333; background: #fff; line-height: 1.6; }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header - Flexbox */
+.site-header { border-bottom: 1px solid #e5e5e5; padding: 12px 0; }
+.header-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-title { display: block; font-size: 1.25rem; color: #1b365d; }
+.brand-sub { font-size: 0.75rem; color: #0077c8; }
+.btn-member { background: #e66a15; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+
+/* Nav - Flexbox */
+.main-nav { background: #4a4a4a; }
+.nav-list { list-style: none; display: flex; flex-wrap: wrap; }
+.nav-list li a { display: block; color: #fff; text-decoration: none; padding: 10px 16px; font-size: 0.95rem; border-right: 1px solid #666; }
+.nav-list li.active a, .nav-list li a:hover { background: #2f2f2f; }
+
+/* Main Layout - Grid */
+.main-grid { display: grid; grid-template-columns: 1fr 270px; gap: 24px; margin-top: 20px; }
+.breadcrumb { font-size: 0.85rem; color: #0077c8; margin-bottom: 8px; }
+.page-title-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 16px; }
+.page-title-row h1 { font-size: 1.5rem; font-weight: normal; }
+.btn-outline { background: #fff; border: 1px solid #ccc; padding: 4px 10px; border-radius: 4px; color: #666; cursor: pointer; }
+
+/* Alert Box - Flexbox */
+.alert-box { display: flex; align-items: center; gap: 16px; background: #fdecec; border-radius: 8px; padding: 16px 20px; color: #d92626; margin-bottom: 20px; font-size: 0.92rem; }
+.alert-icon { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #e02424; color: #fff; font-weight: bold; font-size: 1.4rem; display: flex; align-items: center; justify-content: center; }
+.alert-box ol { padding-left: 18px; }
+
+/* Stepper - Flexbox */
+.stepper { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 24px; }
+.step { flex: 1; text-align: center; padding: 12px 8px; background: #f3f4f6; border: 1px solid #d1d5db; color: #666; font-size: 0.9rem; }
+.step.active { background: #0082c8; border-color: #0082c8; color: #fff; font-weight: bold; }
+.arrow { color: #bbb; font-size: 1.2rem; }
+
+/* Tabs & Form - Grid + Flexbox */
+.tabs { display: flex; }
+.tab { padding: 10px 36px; border: 1px solid #d1d5db; border-bottom: none; background: #e5e7eb; cursor: pointer; font-size: 1rem; border-radius: 6px 6px 0 0; }
+.tab.active { background: #fff; font-weight: bold; color: #333; position: relative; top: 1px; }
+.query-card { border: 1px solid #d1d5db; padding: 24px; background: #fff; }
+.form-row { display: grid; grid-template-columns: 140px 1fr; align-items: start; gap: 12px; margin-bottom: 16px; }
+.form-row label { text-align: right; padding-top: 6px; font-size: 0.95rem; }
+.form-row input { width: 180px; padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; }
+.hint { display: block; color: #777; font-size: 0.8rem; margin-top: 4px; }
+.captcha-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.captcha-group input { width: 110px; }
+.captcha-box { display: inline-block; padding: 4px 12px; background: #d8e2dc; border: 1px solid #999; font-family: monospace; font-weight: bold; letter-spacing: 3px; text-decoration: line-through; user-select: none; }
+.link-btn { background: none; border: none; color: #0077c8; cursor: pointer; text-decoration: underline; }
+.error-msg { color: #d92626; text-align: center; font-size: 0.9rem; min-height: 22px; margin-bottom: 8px; }
+.form-actions { display: flex; justify-content: center; }
+.btn-submit { background: #f07c00; color: #fff; border: none; padding: 8px 28px; border-radius: 4px; font-size: 1rem; cursor: pointer; }
+.btn-submit:hover { background: #d96b00; }
+
+/* Result Box */
+.result-box { margin-top: 16px; padding: 16px; border: 1px solid #0082c8; background: #f0f8ff; border-radius: 6px; font-size: 0.92rem; }
+.hidden { display: none; }
+
+/* Sidebar */
+.side-card { display: flex; justify-content: space-between; align-items: center; background: #e5e7eb; padding: 14px 16px; border-radius: 6px; margin-bottom: 12px; font-weight: bold; }
+.hot-links { border: 1px solid #d1d5db; border-radius: 6px; padding: 14px 16px; }
+.hot-links h2 { font-size: 1.1rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; margin-bottom: 10px; font-weight: normal; }
+.hot-links ul { padding-left: 18px; }
+.hot-links a { color: #0077c8; text-decoration: none; font-size: 0.92rem; }
+
+/* 手機版 RWD */
+@media (max-width: 768px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-row label { text-align: left; }
+  .form-row input { width: 100%; }
+  .arrow { display: none; }
+}

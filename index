@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>交通違規查詢及繳納 - 介面復刻練習</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 1. 頂部標題列 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" fill="#0077c8" />
+          <path d="M10 18h16M18 10v16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <strong class="brand-title">監理服務網（前端切版練習）</strong>
+          <small class="brand-sub">Motor Vehicle Driver Information Service</small>
+        </div>
+      </div>
+      <button type="button" class="btn-member">會員登入 / 加入會員</button>
+    </div>
+  </header>
+
+  <!-- 2. 深灰導覽列 -->
+  <nav class="main-nav">
+    <ul class="container nav-list">
+      <li><a href="#!">駕駛人</a></li>
+      <li><a href="#!">汽機車</a></li>
+      <li class="active"><a href="#!">交通違規</a></li>
+      <li><a href="#!">考試報名</a></li>
+      <li><a href="#!">選號標牌</a></li>
+      <li><a href="#!">認識監理</a></li>
+    </ul>
+  </nav>
+
+  <!-- 3. 主內容雙欄 Grid -->
+  <main class="container main-grid">
+    <section class="content-left">
+      <p class="breadcrumb">首頁 &gt; 交通違規 &gt; 一般交通違規 &gt; 交通違規查詢及繳納</p>
+      <div class="page-title-row">
+        <h1>交通違規(含強制險)查詢及繳納</h1>
+        <button type="button" class="btn-outline" onclick="window.print()">友善列印</button>
+      </div>
+
+      <!-- 4. 紅色警示框 -->
+      <div class="alert-box">
+        <div class="alert-icon">!</div>
+        <ol>
+          <li>交通違規紀錄不會即時更新，需待舉發機關入案後，才可於線上查詢到。</li>
+          <li>請注意，若使用本功能繳費完成，每筆違規皆會收取一筆手續費！</li>
+          <li>交通違規不會以電子郵件通知未繳，收到皆為詐騙，請提高警覺。</li>
+        </ol>
+      </div>
+
+      <!-- 5. 三步驟流程條 -->
+      <div class="stepper">
+        <div class="step active">步驟一：<br />查詢交通罰鍰</div>
+        <span class="arrow">➔</span>
+        <div class="step">步驟二：<br />勾選欲繳納的罰鍰</div>
+        <span class="arrow">➔</span>
+        <div class="step">步驟三：<br />繳納費用</div>
+      </div>
+
+      <!-- 6. 查詢表單區 -->
+      <div class="tabs">
+        <button type="button" class="tab active" data-type="personal">個人</button>
+        <button type="button" class="tab" data-type="company">法人</button>
+      </div>
+
+      <form id="queryForm" class="query-card" novalidate>
+        <div class="form-row">
+          <label id="idLabel" for="idInput">身分證字號：</label>
+          <input id="idInput" type="text" placeholder="請輸入身分證字號" maxlength="10" />
+        </div>
+
+        <div class="form-row" id="birthRow">
+          <label for="birthInput">出生年月日：</label>
+          <div>
+            <input id="birthInput" type="text" placeholder="例如 0780702" maxlength="7" />
+            <small class="hint">例：民國78年7月2日，請填0780702</small>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="captchaInput">驗證碼：</label>
+          <div class="captcha-group">
+            <input id="captchaInput" type="text" maxlength="4" />
+            <span id="captchaCode" class="captcha-box">MTWF</span>
+            <button type="button" id="refreshCaptcha" class="link-btn">換一張</button>
+          </div>
+        </div>
+
+        <p id="errorMsg" class="error-msg" aria-live="polite"></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">🔍 查詢</button>
+        </div>
+      </form>
+
+      <!-- 模擬查詢結果 / 防詐練習提示區 -->
+      <div id="resultBox" class="result-box hidden"></div>
+    </section>
+
+    <!-- 右側側欄 -->
+    <aside class="sidebar">
+      <div class="side-card">監理服務所站列表 <span>&raquo;</span></div>
+      <div class="side-card">服務窗口等候人數 <span>&raquo;</span></div>
+      <div class="hot-links">
+        <h2>本站熱門網頁</h2>
+        <ul>
+          <li><a href="#!">選號及轉帳作業</a></li>
+          <li><a href="#!">交通違規查詢結果</a></li>
+          <li><a href="#!">公路養管費查詢及繳費</a></li>
+          <li><a href="#!">駕駛人及車輛資料查詢</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
